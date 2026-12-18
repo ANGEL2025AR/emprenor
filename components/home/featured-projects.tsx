@@ -43,9 +43,9 @@ export default async function FeaturedProjects() {
   // Si no hay proyectos publicados, mostrar mensaje informativo
   if (projects.length === 0) {
     return (
-      <section className="py-20 bg-slate-900">
+      <section className="py-16 md:py-20 bg-slate-900">
         <div className="container px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Proyectos Destacados</h2>
             <p className="text-lg text-slate-400">
               Conocé algunos de nuestros proyectos más representativos en la región del NOA.
@@ -75,9 +75,9 @@ export default async function FeaturedProjects() {
   }
 
   return (
-    <section className="py-20 bg-slate-900">
+    <section className="py-16 md:py-20 bg-slate-900">
       <div className="container px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Proyectos Destacados</h2>
           <p className="text-lg text-slate-400">
             Conocé algunos de nuestros proyectos más representativos en la región del NOA.

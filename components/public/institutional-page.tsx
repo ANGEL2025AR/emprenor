@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { PageHero } from "@/components/public/page-hero"
 
 type Section = {
   title: string
@@ -24,15 +25,13 @@ export function InstitutionalPage({
 }) {
   return (
     <main className="flex flex-col">
-      <section
-        className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white py-16 md:py-20"
-        style={heroImage ? { backgroundImage: `linear-gradient(rgba(15,23,42,.85), rgba(15,23,42,.85)), url(${heroImage})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-      >
-        <div className="container px-4 md:px-6 max-w-3xl mx-auto text-center space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
-          <p className="text-slate-200 text-lg leading-relaxed">{subtitle}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Información institucional"
+        title={title}
+        subtitle={subtitle}
+        image={heroImage || "/servicios/institucional.jpg"}
+        crumbs={[{ label: title }]}
+      />
 
       <section className="py-12 md:py-16">
         <div className="container px-4 md:px-6 max-w-3xl mx-auto space-y-10">

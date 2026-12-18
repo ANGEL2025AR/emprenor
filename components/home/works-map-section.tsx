@@ -36,7 +36,7 @@ export function WorksMapSection() {
   const selected = projects.find((p) => p.id === selectedId) || projects[0] || null
 
   return (
-    <section className="py-20 bg-slate-950 text-white overflow-hidden">
+    <section className="py-16 md:py-20 bg-slate-950 text-white overflow-hidden">
       <div className="container px-4 md:px-6">
         <div className="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start">
           <div>

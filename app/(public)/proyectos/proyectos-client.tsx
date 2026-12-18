@@ -22,6 +22,7 @@ import { contactFormUrl } from "@/lib/site/urls"
 import { formatPublicCopy, formatPublicLabel } from "@/lib/site/format-label"
 import { ProjectStatusBadge } from "@/components/projects/project-status-badge"
 import { ProjectProgressBar } from "@/components/projects/project-progress-bar"
+import { PageHero } from "@/components/public/page-hero"
 
 interface Project {
   _id: string
@@ -89,19 +90,14 @@ export default function ProyectosPage() {
   return (
     <main className="flex flex-col">
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
-        <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <div className="flex items-center justify-center gap-3">
-              <Images className="h-10 w-10" />
-            </div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl text-balance">Nuestros Proyectos</h1>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed text-pretty">
-              Descubrí obras terminadas en escuelas, hospitales, municipios y plantas del NOA, con alcance y ubicación verificables.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Obras reales"
+        title="Nuestros proyectos"
+        subtitle="Escuelas, hospitales, edificios municipales y obras eléctricas en Salta y Jujuy, con ubicación y estado verificables."
+        image="/proyectos/edificio-municipal-mosconi-fachada.jpg"
+        imageAlt="Fachada del edificio municipal de General Mosconi"
+        crumbs={[{ label: "Proyectos" }]}
+      />
 
       <section id="mapa-obras" className="py-16 md:py-20 bg-muted/30 scroll-mt-28">
         <div className="container px-4 md:px-6">

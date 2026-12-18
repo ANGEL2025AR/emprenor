@@ -10,11 +10,11 @@ const sectors = [
 
 export function SectorsSection() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-16 md:py-16 md:py-20">
       <div className="container px-4 md:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-green-600 font-semibold text-sm tracking-wider uppercase">Sectores que Atendemos</span>
-          <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mt-3 mb-5">Experiencia en Múltiples Industrias</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mt-3 mb-5">Experiencia en Múltiples Industrias</h2>
           <p className="text-slate-500 text-lg">Adaptamos nuestras soluciones a las necesidades específicas de cada sector</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

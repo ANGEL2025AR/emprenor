@@ -3,7 +3,7 @@ import { BROCHURE_QUALITY_DOCS } from "@/lib/site/brochure-content"
 
 export function QualitySection() {
   return (
-    <section className="py-20 bg-slate-50">
+    <section className="py-16 md:py-20 bg-slate-50">
       <div className="container px-4 md:px-6">
         <div className="text-center mb-12">
           <span className="text-green-600 font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2">

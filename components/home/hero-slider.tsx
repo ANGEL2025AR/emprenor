@@ -207,11 +207,11 @@ export function HeroSlider({
   }
 
   return (
-    <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden">
-      <div className="min-h-[calc(100svh-4rem)] overflow-hidden" ref={emblaRef}>
-        <div className="flex h-full min-h-[calc(100svh-4rem)]">
+    <section className="relative min-h-[clamp(520px,76svh,700px)] overflow-hidden">
+      <div className="min-h-[clamp(520px,76svh,700px)] overflow-hidden" ref={emblaRef}>
+        <div className="flex h-full min-h-[clamp(520px,76svh,700px)]">
           {slides.map((slide, index) => (
-            <div key={slide.id} className="relative min-h-[calc(100svh-4rem)] flex-[0_0_100%] shrink-0 grow-0">
+            <div key={slide.id} className="relative min-h-[clamp(520px,76svh,700px)] flex-[0_0_100%] shrink-0 grow-0">
               {slide.image?.trim() ? (
                 <Image
                   src={slide.image}
@@ -224,8 +224,8 @@ export function HeroSlider({
               ) : (
                 <div className="absolute inset-0 bg-slate-900" />
               )}
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/82 via-slate-950/42 to-slate-950/12" />
-              <div className={`relative z-10 flex min-h-[calc(100svh-4rem)] items-center ${heroFrame} py-24 pb-32`}>
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-slate-950/15" />
+              <div className={`relative z-10 flex min-h-[clamp(520px,76svh,700px)] items-center ${heroFrame} py-16 pb-24`}>
                 <div className="max-w-3xl">
                   {slide.badgeText ? (
                     <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/10 px-4 py-2 text-sm font-medium text-green-400">
@@ -237,16 +237,16 @@ export function HeroSlider({
                     title={slide.title}
                     accent={slide.titleAccent}
                     as={index === 0 ? "h1" : "h2"}
-                    className="mb-6 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl"
+                    className="mb-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-4xl"
                   />
                   {slide.subtitle ? (
-                    <p className="mb-8 text-lg leading-relaxed text-slate-300 md:text-xl">{slide.subtitle}</p>
+                    <p className="mb-7 max-w-2xl text-base leading-relaxed text-slate-200 md:text-lg">{slide.subtitle}</p>
                   ) : null}
                   <div className="flex flex-col gap-4 sm:flex-row">
                     {slide.primaryCtaLabel && slide.primaryCtaHref ? (
                       <Button
                         size="lg"
-                        className="bg-gradient-to-r from-green-600 to-emerald-600 px-8 py-6 text-lg text-white hover:from-green-700 hover:to-emerald-700"
+                        className="bg-gradient-to-r from-green-600 to-emerald-600 h-11 px-6 text-base text-white hover:from-green-700 hover:to-emerald-700"
                         asChild
                       >
                         <Link href={normalizeContactHref(slide.primaryCtaHref)}>
@@ -259,7 +259,7 @@ export function HeroSlider({
                       <Button
                         size="lg"
                         variant="outline"
-                        className="border-white/20 bg-transparent px-8 py-6 text-lg text-white hover:bg-white/10"
+                        className="h-11 border-white/30 bg-transparent px-6 text-base text-white hover:bg-white/10 hover:text-white"
                         asChild
                       >
                         <Link href={slide.secondaryCtaHref}>{slide.secondaryCtaLabel}</Link>

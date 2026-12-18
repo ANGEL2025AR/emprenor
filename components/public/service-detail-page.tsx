@@ -21,7 +21,7 @@ export function ServiceDetailPage({
 
   return (
     <main className="flex flex-col">
-      <section className="relative bg-primary text-primary-foreground py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-primary text-primary-foreground py-12 md:py-16 overflow-hidden">
         {heroSrc ? (
           <Image
             src={heroSrc}
@@ -36,7 +36,7 @@ export function ServiceDetailPage({
           <div className="mx-auto max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <Icon className="h-10 w-10" />
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl text-balance">
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-balance">
                 Servicios de {service.title}
               </h1>
             </div>

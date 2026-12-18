@@ -1,8 +1,8 @@
-﻿import Link from "next/link"
+import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Users, Target, Award, Heart, CheckCircle, ArrowRight, MapPin } from "lucide-react"
-import { PublicHeroSection } from "@/components/home/public-hero-section"
+import { ArrowRight, CheckCircle, Clock, Handshake, Lightbulb, MapPin, ShieldCheck, Users } from "lucide-react"
+import { PageHero } from "@/components/public/page-hero"
 import { contactFormUrl } from "@/lib/site/urls"
 import {
   EMPRENOR_BRAND,
@@ -13,293 +13,185 @@ import {
   EMPRENOR_TIPOS_OBRA,
 } from "@/lib/company/constants"
 
+const VALORES = [
+  { icon: CheckCircle, title: "Calidad", text: "Materiales y técnicas comprobadas en cada etapa de la obra." },
+  { icon: Handshake, title: "Compromiso", text: "Cada proyecto se trata como propio hasta la entrega." },
+  { icon: Users, title: "Profesionalismo", text: "Alcance escrito, ética y la documentación que pida el contrato." },
+  { icon: Clock, title: "Puntualidad", text: "Plazos acordados y comunicación constante con el cliente." },
+  { icon: Lightbulb, title: "Innovación", text: "Métodos constructivos eficientes y sostenibles." },
+  { icon: ShieldCheck, title: "Seguridad", text: "Seguridad en obra planificada según la normativa de cada contrato." },
+]
+
+const OBRAS = [
+  { src: "/proyectos/edificio-municipal-mosconi-fachada.jpg", title: "Municipalidad de Gral. Mosconi", place: "Salta" },
+  { src: "/proyectos/upateco-vespucio-fachada.jpg", title: "UPATECO Vespucio", place: "Salta" },
+  { src: "/proyectos/edificio-municipal-mosconi-interior.jpg", title: "Interior, Municipalidad de Mosconi", place: "Salta" },
+]
+
 export default function NosotrosPage() {
   return (
     <main className="flex flex-col">
-      <PublicHeroSection slug="nosotros" variant="simple" />
+      <PageHero
+        eyebrow={`Desde ${EMPRENOR_LEGAL.operacionDesde} · NOA`}
+        title="Una empresa de obra integral del Norte argentino"
+        subtitle="Construcción, remodelación e instalaciones para el sector público, privado, industrial y agropecuario, con planificación y documentación trazable."
+        image="/proyectos/edificio-municipal-mosconi-fachada.jpg"
+        imageAlt="Fachada del edificio municipal de General Mosconi, obra de EMPRENOR"
+        crumbs={[{ label: "Nosotros" }]}
+      />
 
-      <section className="py-16 md:py-24">
+      {/* Historia, misión y visión */}
+      <section className="py-14 md:py-20">
         <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-3xl space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-3xl font-bold text-foreground text-center">Nuestra Historia</h2>
-              <p className="text-muted-foreground leading-relaxed text-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="space-y-5">
+              <span className="text-sm font-semibold uppercase tracking-wider text-green-700">Quiénes somos</span>
+              <h2 className="text-3xl font-bold leading-tight text-foreground lg:text-4xl">Nuestra historia</h2>
+              <p className="leading-relaxed text-muted-foreground">
                 {EMPRENOR_BRAND.nombreExtendido} es la marca comercial de {EMPRENOR_TITULAR.nombreCompleto}. Desde{" "}
-                {EMPRENOR_LEGAL.operacionDesde} desarrollamos proyectos de construcción, remodelación e instalaciones
-                en el NOA con planificación, calidad y cumplimiento documentado.
+                {EMPRENOR_LEGAL.operacionDesde} desarrollamos proyectos de construcción, remodelación e instalaciones en
+                el NOA con planificación, calidad y cumplimiento documentado.
               </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
-                    <Target className="h-6 w-6 text-accent" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground">Misión</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Proporcionar servicios de construcción y remodelación de la más alta calidad, cumpliendo con los
-                    plazos y presupuestos establecidos, mientras superamos las expectativas de nuestros clientes
-                    mediante un trabajo profesional, ético y comprometido con la excelencia.
+              <div className="grid gap-6 pt-2 sm:grid-cols-2">
+                <div className="border-l-2 border-green-600 pl-4">
+                  <h3 className="font-semibold text-foreground">Misión</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    Brindar servicios de construcción y remodelación de alta calidad, dentro de los plazos y presupuestos
+                    acordados, con un trabajo profesional y ético.
                   </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
-                    <Award className="h-6 w-6 text-accent" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground">Visión</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Ser un referente en construcción y servicios en el NOA, reconocidos por la calidad de ejecución,
-                    transparencia comercial y cumplimiento de lo acordado con cada cliente.
+                </div>
+                <div className="border-l-2 border-green-600 pl-4">
+                  <h3 className="font-semibold text-foreground">Visión</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    Ser referente en construcción y servicios en el NOA por la calidad de ejecución y la transparencia
+                    comercial.
                   </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted/30 py-16 md:py-24">
-        <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-4xl space-y-12">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl font-bold text-foreground">Nuestros Valores</h2>
-              <p className="text-muted-foreground leading-relaxed text-pretty">
-                Los principios que guían cada proyecto y decisión que tomamos.
-              </p>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <CheckCircle className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Calidad</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Comprometidos con los más altos estándares en cada proyecto, utilizando materiales de primera y
-                    técnicas comprobadas.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <Heart className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Compromiso</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Dedicación total a cada proyecto, tratándolo como si fuera propio y asegurando la satisfacción del
-                    cliente.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <Users className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Profesionalismo</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    El trabajo se hace con el alcance escrito de cada obra, con ética y con la documentación que pida el contrato.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <CheckCircle className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Puntualidad</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Respetamos los plazos acordados, manteniendo comunicación constante y gestionando eficientemente los
-                    recursos.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <Award className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Innovación</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Adoptamos nuevas tecnologías y métodos constructivos para ofrecer soluciones eficientes y
-                    sostenibles.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 space-y-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
-                    <Heart className="h-6 w-6 text-accent-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Seguridad</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    La seguridad en obra se planifica según la normativa que aplique a cada contrato.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24">
-        <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-4xl space-y-12">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl font-bold text-foreground">Nuestro Equipo</h2>
-              <p className="text-muted-foreground leading-relaxed text-pretty">
-                Profesionales experimentados dedicados a hacer realidad sus proyectos.
-              </p>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              <Card className="border-border">
-                <CardContent className="p-6 text-center space-y-3">
-                  <div className="mx-auto h-24 w-24 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Users className="h-12 w-12 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Ingenieros</h3>
-                    <p className="text-sm text-muted-foreground">Dirección técnica según el contrato</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 text-center space-y-3">
-                  <div className="mx-auto h-24 w-24 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Users className="h-12 w-12 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Maestros de obra</h3>
-                    <p className="text-sm text-muted-foreground">Desde {EMPRENOR_LEGAL.operacionDesde} en el NOA</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 text-center space-y-3">
-                  <div className="mx-auto h-24 w-24 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Users className="h-12 w-12 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Especialistas</h3>
-                    <p className="text-sm text-muted-foreground">Electricistas e instaladores sanitarios</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-border">
-                <CardContent className="p-6 text-center space-y-3">
-                  <div className="mx-auto h-24 w-24 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Users className="h-12 w-12 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">Técnicos</h3>
-                    <p className="text-sm text-muted-foreground">Albañiles y pintores</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted/30 py-16 md:py-24">
-        <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-4xl space-y-8">
-            <div className="text-center space-y-4">
-              <div className="flex items-center justify-center gap-2">
-                <MapPin className="h-8 w-8 text-accent" />
+                </div>
               </div>
-              <h2 className="text-3xl font-bold text-foreground">Cobertura de Servicios</h2>
-              <p className="text-muted-foreground leading-relaxed text-pretty">
-                Sede en Campamento Vespucio (Salta) y cobertura operativa en {EMPRENOR_PROVINCIAS.join(", ")}.
-              </p>
             </div>
-
-            <div className="grid gap-6 md:grid-cols-1 max-w-xl mx-auto">
-              {EMPRENOR_OFICINAS.map((oficina) => (
-                <Card key={oficina.nombre} className="border-accent border-2">
-                  <CardContent className="p-6 space-y-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-accent">
-                      <MapPin className="h-7 w-7 text-accent-foreground" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground mb-2">{oficina.nombre}</h3>
-                      <p className="text-sm text-muted-foreground">{oficina.direccion}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/proyectos/upateco-vespucio-fachada-real.webp"
+                alt="Fachada de UPATECO en Vespucio, obra de EMPRENOR"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
             </div>
+          </div>
+        </div>
+      </section>
 
-            <Card className="border-accent border-2 bg-accent/5">
-              <CardContent className="p-8 space-y-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-accent mx-auto">
-                  <MapPin className="h-7 w-7 text-accent-foreground" />
+      {/* Valores */}
+      <section className="bg-muted/40 py-14 md:py-20">
+        <div className="container px-4 md:px-6">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-wider text-green-700">Cómo trabajamos</span>
+            <h2 className="mt-2 text-3xl font-bold text-foreground lg:text-4xl">Nuestros valores</h2>
+          </div>
+          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {VALORES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-green-600/10 text-green-700">
+                  <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2 text-center">Provincias que atendemos</h3>
-                  <ul className="grid grid-cols-2 gap-3 text-sm text-muted-foreground max-w-md mx-auto">
-                    {EMPRENOR_PROVINCIAS.map((provincia) => (
-                      <li key={provincia} className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-accent flex-shrink-0" />
-                        <span>{provincia}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="font-semibold text-foreground">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-border bg-muted/30">
-              <CardContent className="p-6 text-center">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Segmentos: {EMPRENOR_TIPOS_OBRA.join(" · ")}.
-                </p>
-              </CardContent>
-            </Card>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-muted/30 py-16 md:py-24">
+      {/* Obras */}
+      <section className="py-14 md:py-20">
         <div className="container px-4 md:px-6">
-          <Card className="border-accent bg-accent/5">
-            <CardContent className="p-8 md:p-12">
-              <div className="mx-auto max-w-2xl text-center space-y-6">
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-balance">
-                  ¿Listo para trabajar con nosotros?
-                </h2>
-                <p className="text-muted-foreground text-lg leading-relaxed text-pretty">
-                  Contactanos para tu próximo proyecto en {EMPRENOR_PROVINCIAS.join(", ")}.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                  <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                    <Link href={contactFormUrl()}>
-                      Contactar ahora
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <Link href="/proyectos">Ver proyectos</Link>
-                  </Button>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-sm font-semibold uppercase tracking-wider text-green-700">Trayectoria</span>
+              <h2 className="mt-2 text-3xl font-bold text-foreground lg:text-4xl">Obras que nos respaldan</h2>
+            </div>
+            <Button variant="outline" asChild>
+              <Link href="/proyectos">
+                Ver todos los proyectos <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {OBRAS.map((o) => (
+              <Link key={o.src} href="/proyectos" className="group relative aspect-[4/3] overflow-hidden rounded-xl">
+                <Image
+                  src={o.src}
+                  alt={o.title}
+                  fill
+                  sizes="(min-width: 768px) 380px, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                  <p className="font-semibold leading-snug">{o.title}</p>
+                  <p className="text-xs text-slate-300">{o.place}</p>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cobertura */}
+      <section className="bg-muted/40 py-14 md:py-20">
+        <div className="container px-4 md:px-6">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div className="space-y-4">
+              <span className="text-sm font-semibold uppercase tracking-wider text-green-700">Cobertura</span>
+              <h2 className="text-3xl font-bold text-foreground lg:text-4xl">Sede en Salta, obras en el NOA</h2>
+              <p className="leading-relaxed text-muted-foreground">
+                Operamos desde Campamento Vespucio (Salta) y atendemos obras en {EMPRENOR_PROVINCIAS.join(", ")}.
+              </p>
+              <ul className="flex flex-wrap gap-2 pt-1">
+                {EMPRENOR_PROVINCIAS.map((p) => (
+                  <li key={p} className="rounded-full border border-green-600/30 bg-green-600/10 px-4 py-1.5 text-sm font-medium text-green-800">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-5 rounded-2xl border bg-background p-6 shadow-sm">
+              {EMPRENOR_OFICINAS.map((o) => (
+                <div key={o.nombre} className="flex gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />
+                  <div>
+                    <p className="font-semibold text-foreground">{o.nombre}</p>
+                    <p className="text-sm text-muted-foreground">{o.direccion}</p>
+                  </div>
+                </div>
+              ))}
+              <div className="border-t pt-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Segmentos</p>
+                <p className="mt-1 text-sm text-foreground">{EMPRENOR_TIPOS_OBRA.join(" · ")}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-green-700 py-12 text-white md:py-14">
+        <div className="container flex flex-col items-center gap-6 px-4 text-center md:px-6">
+          <h2 className="text-2xl font-bold md:text-3xl">¿Listo para trabajar con nosotros?</h2>
+          <p className="max-w-xl text-green-50">Contanos tu próxima obra y te respondemos con alcance y presupuesto por escrito.</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="bg-white text-green-800 hover:bg-green-50">
+              <Link href={contactFormUrl()}>
+                Solicitar cotización <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white">
+              <Link href="/proyectos">Ver proyectos</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </main>

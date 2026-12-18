@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, Clock, MapPin } from "lucide-react"
+import { ArrowRight, Clock, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { PageHero } from "@/components/public/page-hero"
 import { PublicProjectGallery } from "@/components/public/public-project-gallery"
 import { getPublishedProjectById } from "@/lib/public-projects/get-published-project"
 import { contactFormUrl } from "@/lib/site/urls"
@@ -53,47 +54,34 @@ export default async function PublicProjectDetailPage({ params }: PageProps) {
 
   return (
     <main className="flex flex-col">
-      <section className="bg-primary text-primary-foreground py-12 md:py-16">
-        <div className="container px-4 md:px-6">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mb-6 -ml-2 text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
-            asChild
-          >
-            <Link href="/proyectos">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Volver a proyectos
-            </Link>
-          </Button>
-          <div className="mx-auto max-w-3xl space-y-4">
-            <span className="inline-block rounded-full bg-primary-foreground/15 px-3 py-1 text-sm font-medium">
-              {categoryLabel}
-            </span>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-balance">{titleLabel}</h1>
-            <div className="flex flex-wrap items-center gap-3">
-              <ProjectStatusBadge status={project.status} className="bg-white/95" />
-              <div className="w-40">
-                <ProjectProgressBar progress={project.progress} status={project.status} compact className="text-primary-foreground" />
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-6 text-primary-foreground/90 text-sm md:text-base">
-              {project.duration && (
-                <span className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0" />
-                  {project.duration}
-                </span>
-              )}
-              {project.location && (
-                <span className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 shrink-0" />
-                  {locationLabel}
-                </span>
-              )}
-            </div>
+      <PageHero
+        eyebrow={categoryLabel}
+        title={titleLabel}
+        image={project.image || project.gallery?.[0] || "/proyectos/edificio-municipal-mosconi-fachada.jpg"}
+        imageAlt={titleLabel}
+        crumbs={[{ label: "Proyectos", href: "/proyectos" }, { label: titleLabel }]}
+      >
+        <div className="flex flex-wrap items-center gap-4 pt-1">
+          <ProjectStatusBadge status={project.status} className="bg-white/95" />
+          <div className="w-40">
+            <ProjectProgressBar progress={project.progress} status={project.status} compact className="text-white" />
           </div>
         </div>
-      </section>
+        <div className="flex flex-wrap gap-6 text-sm text-slate-200 md:text-base">
+          {project.duration && (
+            <span className="flex items-center gap-2">
+              <Clock className="h-4 w-4 shrink-0" />
+              {project.duration}
+            </span>
+          )}
+          {project.location && (
+            <span className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0" />
+              {locationLabel}
+            </span>
+          )}
+        </div>
+      </PageHero>
 
       <section className="py-12 md:py-16">
         <div className="container px-4 md:px-6">

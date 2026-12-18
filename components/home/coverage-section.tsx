@@ -1,9 +1,8 @@
-import { MapPin } from "lucide-react"
-import { BROCHURE_COVERAGE, BROCHURE_OFFICES } from "@/lib/site/brochure-content"
+import { BROCHURE_COVERAGE } from "@/lib/site/brochure-content"
 
 export function CoverageSection() {
   return (
-    <section className="py-20 bg-slate-900 text-white">
+    <section className="py-16 md:py-20 bg-slate-900 text-white">
       <div className="container px-4 md:px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
@@ -14,17 +13,6 @@ export function CoverageSection() {
             <p className="text-white/55 leading-relaxed mb-8">
               La sede está en Campamento Vespucio, Salta. Atendemos obras en Salta, Jujuy, Tucumán y Formosa.
             </p>
-            <div className="space-y-4">
-              {BROCHURE_OFFICES.map((o) => (
-                <div key={o.name} className="flex gap-3">
-                  <MapPin className="w-4 h-4 text-green-500 mt-1 shrink-0" />
-                  <div>
-                    <p className="font-semibold text-sm">{o.name}{o.primary ? " · Sede principal" : ""}</p>
-                    <p className="text-white/45 text-sm">{o.address}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {BROCHURE_COVERAGE.map((p) => (

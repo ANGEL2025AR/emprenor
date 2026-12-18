@@ -3,6 +3,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tailwind v4 ya no centra ni limita `container`: se define un ancho máximo legible y centrado. */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 76rem;
+}
+
 :root {
   --background: #fafaf9;
   --foreground: #1c1917;

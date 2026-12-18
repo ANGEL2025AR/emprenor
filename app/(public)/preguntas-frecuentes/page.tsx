@@ -1,10 +1,11 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowRight, HelpCircle } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { EMPRENOR_OFICINAS, EMPRENOR_PROVINCIAS, EMPRENOR_TIPOS_OBRA } from "@/lib/company/constants"
 import { buildPageMetadata } from "@/lib/site/page-metadata"
 import { contactFormUrl } from "@/lib/site/urls"
+import { PageHero } from "@/components/public/page-hero"
 
 export const metadata = buildPageMetadata({
   title: "Preguntas Frecuentes",
@@ -118,21 +119,14 @@ export default function PreguntasFrecuentesPage() {
   return (
     <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-primary text-primary-foreground py-16 md:py-20">
-        <div className="container px-4 md:px-6">
-          <div className="mx-auto max-w-3xl text-center space-y-4">
-            <div className="flex justify-center mb-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/20">
-                <HelpCircle className="h-8 w-8 text-accent-foreground" />
-              </div>
-            </div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl text-balance">Preguntas Frecuentes</h1>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed text-pretty">
-              Encuentre respuestas a las preguntas más comunes sobre nuestros servicios y procesos
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Ayuda"
+        title="Preguntas frecuentes"
+        subtitle="Respuestas sobre alcance, plazos, presupuestos y formas de trabajo."
+        image="/servicios/construccion.jpg"
+        imageAlt="Obra en ejecución"
+        crumbs={[{ label: "Preguntas frecuentes" }]}
+      />
 
       {/* FAQ Content */}
       <section className="py-16 md:py-24">

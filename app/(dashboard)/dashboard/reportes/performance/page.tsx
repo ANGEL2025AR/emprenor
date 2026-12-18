@@ -11,10 +11,9 @@ export const metadata = {
 export default async function PerformancePage() {
   const db = await getDb()
 
-  const [projects, tasks, inspections] = await Promise.all([
+  const [projects, tasks] = await Promise.all([
     db.collection("projects").find().toArray(),
     db.collection("tasks").find().toArray(),
-    db.collection("inspections").find().toArray(),
   ])
 
   const totalTasks = tasks.length

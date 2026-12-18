@@ -84,7 +84,7 @@ export default function NuevoCertificadoPage() {
 
       router.push("/dashboard/certificados")
       router.refresh()
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo crear el certificado",

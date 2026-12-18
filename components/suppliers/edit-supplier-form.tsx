@@ -56,7 +56,7 @@ export default function EditSupplierForm({ supplier }: EditSupplierFormProps) {
       } else {
         throw new Error("Error al actualizar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudieron actualizar los datos del proveedor",

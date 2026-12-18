@@ -88,7 +88,7 @@ export default function NewIncidentForm() {
       } else {
         throw new Error("Error al crear incidencia")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo reportar la incidencia. Inténtalo de nuevo.",
@@ -162,25 +162,25 @@ export default function NewIncidentForm() {
                 <SelectContent>
                   <SelectItem value="baja">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                      <span className="w-2 h-2 bg-blue-500 rounded-full" />
                       Baja
                     </span>
                   </SelectItem>
                   <SelectItem value="media">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                      <span className="w-2 h-2 bg-yellow-500 rounded-full" />
                       Media
                     </span>
                   </SelectItem>
                   <SelectItem value="alta">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                      <span className="w-2 h-2 bg-orange-500 rounded-full" />
                       Alta
                     </span>
                   </SelectItem>
                   <SelectItem value="critica">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                      <span className="w-2 h-2 bg-red-500 rounded-full" />
                       Crítica
                     </span>
                   </SelectItem>

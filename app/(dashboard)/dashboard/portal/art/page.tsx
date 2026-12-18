@@ -11,11 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useToast } from "@/hooks/use-toast"
-import {
-  ShieldAlert, AlertTriangle, Plus, Clock,
-  CheckCircle2, MapPin, Calendar, Loader2,
-  HardHat, Activity, FileWarning,
-} from "lucide-react"
+import { ShieldAlert, AlertTriangle, Plus, Clock, CheckCircle2, MapPin, Calendar, Loader2 } from "lucide-react"
 
 import { createPortalListFetcher } from "@/lib/portal/swr"
 

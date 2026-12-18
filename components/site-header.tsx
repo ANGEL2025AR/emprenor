@@ -15,32 +15,13 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import {
-  Menu,
-  X,
-  Home,
-  Wrench,
-  Building2,
-  Images,
-  Phone,
-  Users,
-  HelpCircle,
-  Flame,
-  Factory,
-  Hammer,
-  Zap,
-  Droplets,
-  PaintBucket,
-  LogIn,
-  UserPlus,
-  Shield,
-} from "lucide-react"
+import { Menu, X, Home, Wrench, Building2, Images, Phone, Users, HelpCircle, Factory, LogIn, UserPlus, Shield } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { ServiceNavItem } from "@/lib/site/get-services"
 import { getServiceIcon } from "@/lib/site/service-icons"
 import { FOOTER_SERVICE_LINKS } from "@/lib/site/services-catalog"
 
-const FALLBACK_SERVICES: ServiceNavItem[] = FOOTER_SERVICE_LINKS.map((link, i) => ({
+const FALLBACK_SERVICES: ServiceNavItem[] = FOOTER_SERVICE_LINKS.map((link) => ({
   slug: link.href.replace("/servicios/", ""),
   title: link.label,
   shortDescription: "",

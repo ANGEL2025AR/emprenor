@@ -15,13 +15,7 @@ import {
   complianceScore,
   computeRosterStats,
 } from "@/lib/compliance/roster"
-import type {
-  ComplianceDocument,
-  Project,
-  SiteComplaint,
-  WorkforceRoster,
-  WorkIncident,
-} from "@/lib/db/models"
+import { ComplianceDocument, SiteComplaint, WorkforceRoster, WorkIncident } from "@/lib/db/models"
 
 export async function GET(
   request: NextRequest,

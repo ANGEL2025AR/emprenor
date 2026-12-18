@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ArrowRight, HelpCircle } from "lucide-react"
-import { EMPRENOR_LEGAL, EMPRENOR_OFICINAS, EMPRENOR_PROVINCIAS, EMPRENOR_TIPOS_OBRA } from "@/lib/company/constants"
+import { EMPRENOR_OFICINAS, EMPRENOR_PROVINCIAS, EMPRENOR_TIPOS_OBRA } from "@/lib/company/constants"
 import { buildPageMetadata } from "@/lib/site/page-metadata"
 import { contactFormUrl } from "@/lib/site/urls"
 

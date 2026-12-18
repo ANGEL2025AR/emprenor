@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Home, Search, ArrowLeft } from 'lucide-react'
+import { Home } from 'lucide-react'
 import { contactFormUrl } from "@/lib/site/urls"
 
 export default function NotFound() {

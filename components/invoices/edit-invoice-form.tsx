@@ -54,7 +54,7 @@ export default function EditInvoiceForm({ invoice }: EditInvoiceFormProps) {
       } else {
         throw new Error("Error al actualizar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo actualizar la factura",

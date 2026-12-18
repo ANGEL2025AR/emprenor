@@ -362,7 +362,7 @@ export function BrochureAdminClient() {
               </div>
               {content.manifesto.items
                 .sort((a, b) => a.order - b.order)
-                .map((item, index) => (
+                .map((item) => (
                   <div key={item.id} className="flex gap-2 items-start">
                     <Textarea
                       className="flex-1"

@@ -63,7 +63,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
       })
 
       router.refresh()
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el proyecto",

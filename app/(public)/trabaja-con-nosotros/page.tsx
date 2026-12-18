@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { InstitutionalPage } from "@/components/public/institutional-page"
 import { EMPRENOR_LEGAL } from "@/lib/company/constants"
-import { Button } from "@/components/ui/button"
 import { buildPageMetadata } from "@/lib/site/page-metadata"
 
 export const metadata: Metadata = buildPageMetadata({

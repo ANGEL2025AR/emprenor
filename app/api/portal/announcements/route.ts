@@ -3,8 +3,6 @@ import { getDb } from "@/lib/db/connection"
 import { getCurrentUser } from "@/lib/auth/session"
 import { ObjectId } from "mongodb"
 import { requirePortalApiEmployeeOrAdmin } from "@/lib/auth/portal-api"
-import { hasPermission } from "@/lib/auth/permissions"
-import type { UserRole } from "@/lib/db/models"
 
 export async function GET() {
   try {

@@ -125,7 +125,7 @@ export default function ProjectsPage() {
       // Recargar proyectos
       await fetchProjects()
       router.refresh()
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el proyecto",

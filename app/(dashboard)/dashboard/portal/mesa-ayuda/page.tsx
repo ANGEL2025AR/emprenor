@@ -11,11 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useToast } from "@/hooks/use-toast"
-import {
-  HelpCircle, Plus, Clock, CheckCircle2,
-  MessageSquare, AlertCircle, Loader2,
-  Wrench, Monitor, Key, HardDrive, Users,
-} from "lucide-react"
+import { HelpCircle, Plus, Clock, CheckCircle2, MessageSquare, Loader2, Wrench, Monitor, Key, HardDrive, Users } from "lucide-react"
 
 import { createPortalListFetcher } from "@/lib/portal/swr"
 

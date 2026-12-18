@@ -9,7 +9,7 @@ import {
   canViewEmployeeDocuments,
 } from "@/lib/employee-documents/access"
 import { resolveEmployeeDocumentTarget } from "@/lib/employee-documents/resolve-target"
-import { computeDocumentStatus, type EmployeeDocumentType } from "@/lib/employee-documents/types"
+import { computeDocumentStatus } from "@/lib/employee-documents/types"
 
 function serializeDoc(doc: Record<string, unknown>) {
   return {

@@ -1,23 +1,4 @@
-import {
-  HardHat,
-  ListTodo,
-  FileText,
-  AlertOctagon,
-  ClipboardCheck,
-  MessageSquare,
-  Bell,
-  Calendar,
-  UserCircle,
-  Wallet,
-  BadgeDollarSign,
-  Banknote,
-  FolderOpen,
-  Palmtree,
-  ShieldAlert,
-  HelpCircle,
-  Megaphone,
-  FolderKanban,
-} from "lucide-react"
+import { HardHat, ListTodo, FileText, AlertOctagon, ClipboardCheck, MessageSquare, Bell, Calendar, UserCircle, BadgeDollarSign, Banknote, FolderOpen, Palmtree, ShieldAlert, HelpCircle, Megaphone, FolderKanban } from "lucide-react"
 import type { DashboardNavGroup } from "@/lib/dashboard/navigation"
 
 /** Menú exclusivo empleados de obra (trabajador / supervisor). Sin finanzas, clientes ni admin. */

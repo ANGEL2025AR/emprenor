@@ -70,7 +70,7 @@ export function WhatsAppFloat() {
 
       {!isOpen && (
         <div className="fixed bottom-6 right-6 z-40">
-          <div className="h-14 w-14 rounded-full bg-[#25D366] animate-ping opacity-75"></div>
+          <div className="h-14 w-14 rounded-full bg-[#25D366] animate-ping opacity-75" />
         </div>
       )}
     </>

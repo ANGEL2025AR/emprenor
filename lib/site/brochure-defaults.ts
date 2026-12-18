@@ -1,13 +1,6 @@
 import companyConstants from "../../shared/company.constants.json"
 import servicesCatalog from "../../shared/services.catalog.json"
-import {
-  EMPRENOR_BRAND,
-  EMPRENOR_HOME_STATS,
-  EMPRENOR_LEGAL,
-  EMPRENOR_MARKETING,
-  EMPRENOR_PROVINCIAS,
-  EMPRENOR_TITULAR,
-} from "@/lib/company/constants"
+import { EMPRENOR_HOME_STATS, EMPRENOR_LEGAL, EMPRENOR_MARKETING, EMPRENOR_PROVINCIAS, EMPRENOR_TITULAR } from "@/lib/company/constants"
 import type { BrochureContentDocument, BrochureDirectoryMember } from "@/lib/db/models"
 
 const LEGAL_ENTITY = companyConstants.legalEntity as {

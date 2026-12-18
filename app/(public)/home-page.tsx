@@ -6,18 +6,7 @@ import { SERVICES_CATALOG } from "@/lib/site/services-catalog"
 import { contactFormUrl } from "@/lib/site/urls"
 import { getServiceIcon } from "@/lib/site/service-icons"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Building2,
-  ArrowRight,
-  CheckCircle,
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  Users,
-  Award,
-  Target,
-} from "lucide-react"
+import { ArrowRight, CheckCircle, Phone, Mail, MapPin, Clock, Users, Award, Target } from "lucide-react"
 import FeaturedProjects from "@/components/home/featured-projects"
 import { PublicHeroSection } from "@/components/home/public-hero-section"
 import { WorksMapSection } from "@/components/home/works-map-section"

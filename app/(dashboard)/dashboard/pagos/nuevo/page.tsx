@@ -61,7 +61,7 @@ function NuevoPagoForm() {
       })
 
       router.push("/dashboard/pagos")
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo registrar el pago",

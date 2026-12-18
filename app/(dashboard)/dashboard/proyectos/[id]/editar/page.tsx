@@ -104,7 +104,7 @@ export default function EditProjectPage({ params }: { params: Promise<{ id: stri
           variant: "destructive",
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Error de conexion al guardar el proyecto",

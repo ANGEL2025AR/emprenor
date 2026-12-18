@@ -1,4 +1,4 @@
-import { EMPRENOR_LEGAL, EMPRENOR_PROVINCIAS, EMPRENOR_TITULAR } from "@/lib/company/constants"
+import { EMPRENOR_PROVINCIAS, EMPRENOR_TITULAR } from "@/lib/company/constants"
 
 export const BROCHURE_PROCESS = [
   { step: 1, title: "Consulta", desc: "Evaluamos necesidades y objetivos del proyecto" },

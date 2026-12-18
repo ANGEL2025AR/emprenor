@@ -97,8 +97,7 @@ export function PermissionGate({
   fallback = null,
   role: roleProp,
 }: PermissionGateProps) {
-  const { can, canAny, canAll, role: contextRole } = usePermissions()
-  const role = roleProp || contextRole
+  const { can, canAny, canAll } = usePermissions()
 
   let hasAccess = false
 

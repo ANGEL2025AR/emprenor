@@ -82,7 +82,7 @@ export default function ConfigurationPage() {
       } else {
         throw new Error("Error al guardar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo guardar la configuración",
@@ -110,7 +110,7 @@ export default function ConfigurationPage() {
       } else {
         throw new Error("Error al guardar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo guardar la configuración",
@@ -203,7 +203,7 @@ export default function ConfigurationPage() {
           description: `Se ha cambiado al tema ${newTheme === "light" ? "claro" : newTheme === "dark" ? "oscuro" : "del sistema"}`,
         })
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo cambiar el tema",

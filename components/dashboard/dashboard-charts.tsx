@@ -1,7 +1,7 @@
 "use client"
 
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { DashboardPanel, DashboardSectionTitle } from "@/components/dashboard/dashboard-ui"
+import { DashboardPanel } from "@/components/dashboard/dashboard-ui"
 import {
   BarChart,
   Bar,

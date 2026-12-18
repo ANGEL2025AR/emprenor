@@ -73,7 +73,7 @@ export default function SuppliersClient() {
       } else {
         throw new Error("Error al eliminar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el proveedor",

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import useSWR from "swr"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -12,11 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/hooks/use-toast"
-import {
-  Calendar, Clock, Plus, CheckCircle2, XCircle,
-  Palmtree, Thermometer, Baby, GraduationCap, Heart,
-  FileText, AlertCircle, Loader2,
-} from "lucide-react"
+import { Calendar, Clock, Plus, CheckCircle2, XCircle, Palmtree, Thermometer, Baby, GraduationCap, Heart, FileText, Loader2 } from "lucide-react"
 
 import { createPortalListFetcher } from "@/lib/portal/swr"
 

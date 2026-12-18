@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { getDb } from "@/lib/db/connection"
 import { getCurrentUser } from "@/lib/auth/session"
 import { ObjectId } from "mongodb"
-import { requirePortalApi, requirePortalApiEmployeeOrAdmin } from "@/lib/auth/portal-api"
+import { requirePortalApiEmployeeOrAdmin } from "@/lib/auth/portal-api"
 
 export async function GET() {
   try {

@@ -34,7 +34,7 @@ interface DailyLogsClientProps {
 export function DailyLogsClient({ initialLogs }: DailyLogsClientProps) {
   const [logs] = useState<DailyLog[]>(initialLogs)
 
-  const getWeatherIcon = (condition: string) => {
+  const getWeatherIcon = (_condition: string) => {
     return <Cloud className="w-4 h-4" />
   }
 

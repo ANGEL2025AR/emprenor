@@ -56,7 +56,7 @@ export default function EditInventoryForm({ item }: EditInventoryFormProps) {
       } else {
         throw new Error("Error al actualizar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo actualizar el item",

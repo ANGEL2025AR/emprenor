@@ -51,7 +51,7 @@ export default function NuevoInventarioPage() {
       })
 
       router.push("/dashboard/inventario")
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo crear el artículo",

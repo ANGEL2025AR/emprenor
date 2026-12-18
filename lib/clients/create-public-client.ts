@@ -3,7 +3,6 @@ import type { ClientComplianceType } from "@/lib/db/models"
 import type { RegisterInput } from "@/lib/validations/schemas"
 import {
   getPublicClientTypeLabel,
-  getPublicRegistrationTypeOption,
   getRegistrationIntentLabel,
   mapPublicClientTypeToCompliance,
   mapPublicClientTypeToLegacy,
@@ -31,7 +30,6 @@ export type PublicClientRecord = {
 }
 
 export function buildPublicClientRecord(data: RegisterInput, userId: ObjectId): PublicClientRecord {
-  const profile = getPublicRegistrationTypeOption(data.publicClientType)
   const fullName = `${data.name.trim()} ${data.lastName.trim()}`.trim()
   const organization = data.company?.trim()
   const displayName = organization || fullName

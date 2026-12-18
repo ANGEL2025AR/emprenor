@@ -17,7 +17,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { useToast } from "@/hooks/use-toast"
-import Link from "next/link"
 
 interface Employee {
   _id: string
@@ -73,7 +72,7 @@ export default function EmployeesClient() {
       } else {
         throw new Error("Error al eliminar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el empleado",

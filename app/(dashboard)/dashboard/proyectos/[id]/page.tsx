@@ -95,7 +95,6 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
     : 0
 
   const budgetTotal = project.budget?.estimated || project.budget?.approved || 0
-  const budgetSpent = project.budget?.spent || 0
   const budgetDisplay = budgetTotal > 0 ? `$${(budgetTotal / 1000000).toFixed(1)}M` : "Sin definir"
 
   const teamSize = project.team?.workers?.length || 0

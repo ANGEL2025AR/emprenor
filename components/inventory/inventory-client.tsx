@@ -39,7 +39,6 @@ export default function InventoryClient() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("todos")
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const { toast } = useToast()
 
@@ -108,7 +107,7 @@ export default function InventoryClient() {
       } else {
         throw new Error("Error al eliminar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el artículo",

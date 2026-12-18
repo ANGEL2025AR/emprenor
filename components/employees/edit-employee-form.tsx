@@ -58,7 +58,7 @@ export default function EditEmployeeForm({ employee }: EditEmployeeFormProps) {
       } else {
         throw new Error("Error al actualizar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudieron actualizar los datos del empleado",

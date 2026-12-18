@@ -350,7 +350,7 @@ export function AuditLogsClient() {
                     <TableHead>Estado</TableHead>
                     <TableHead>Severidad</TableHead>
                     <TableHead>IP</TableHead>
-                    <TableHead></TableHead>
+                    <TableHead />
                   </TableRow>
                 </TableHeader>
                 <TableBody>

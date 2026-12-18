@@ -92,7 +92,7 @@ const PRIORITY_CONFIG: Record<string, { label: string; color: string }> = {
   baja: { label: "Baja", color: "bg-gray-100 text-gray-800" },
 }
 
-export function ContactosAdminClient({ currentUser }: { currentUser: SerializableUser }) {
+export function ContactosAdminClient({ currentUser: _currentUser }: { currentUser: SerializableUser }) {
   const [contactos, setContactos] = useState<Contacto[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState("")

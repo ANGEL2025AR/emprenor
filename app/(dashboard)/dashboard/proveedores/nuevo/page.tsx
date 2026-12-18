@@ -51,7 +51,7 @@ export default function NuevoProveedorPage() {
       })
 
       router.push("/dashboard/proveedores")
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo crear el proveedor",

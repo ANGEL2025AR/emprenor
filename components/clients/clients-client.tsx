@@ -99,7 +99,7 @@ export default function ClientsClient() {
       } else {
         throw new Error("Error al eliminar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar el cliente",

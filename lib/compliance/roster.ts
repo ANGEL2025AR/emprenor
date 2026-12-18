@@ -1,12 +1,4 @@
-import type {
-  ComplianceChecklistKey,
-  ComplianceDocument,
-  Project,
-  SiteComplaint,
-  WorkforceRoster,
-  WorkforceRosterEntry,
-  WorkIncident,
-} from "@/lib/db/models"
+import { ComplianceChecklistKey, ComplianceDocument, Project, WorkforceRoster, WorkforceRosterEntry } from "@/lib/db/models"
 import { currentPeriod } from "@/lib/compliance/period"
 import { isChecklistOptional } from "@/lib/compliance/client-types"
 
@@ -53,7 +45,7 @@ export function buildComplianceChecklist(input: {
   openIncidents: number
   openComplaints: number
 }): ChecklistItem[] {
-  const { project, roster, documents, openIncidents, openComplaints } = input
+  const { project, roster, documents, openIncidents } = input
   const enabled = project.institutionalCompliance?.enabled
   if (!enabled) {
     return [{
@@ -176,7 +168,6 @@ export function exportRosterCsv(entries: WorkforceRosterEntry[], period: string)
   ]
   const rows = entries.filter((e) => e.active).map((e) => {
     const fullName = `${e.lastName} ${e.firstName}`.trim()
-    const domicilio = `${e.address}, ${e.city}, ${e.province}`.replace(/,/g, " ")
     const indigenous = e.indigenousCommunity?.yes
       ? `SI - ${e.indigenousCommunity.name ?? ""}`
       : "NO"

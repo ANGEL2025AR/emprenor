@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db/connection"
 import { getCurrentUser } from "@/lib/auth/session"
 import { hasPermission } from "@/lib/auth/permissions"
 import { hashPassword } from "@/lib/auth/password"
-import type { User, UserRole } from "@/lib/db/models"
+import { User } from "@/lib/db/models"
 import { USER_ROLES } from "@/lib/db/models"
 
 type RouteParams = { params: Promise<{ id: string }> }

@@ -122,7 +122,7 @@ export function QuotationsClient() {
       } else {
         throw new Error("Error al eliminar")
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo eliminar la cotización",
@@ -137,7 +137,7 @@ export function QuotationsClient() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600" />
       </div>
     )
   }

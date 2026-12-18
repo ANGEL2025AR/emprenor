@@ -3,9 +3,8 @@ import { ObjectId } from "mongodb"
 import { getDb } from "@/lib/db/connection"
 import { verifyAuth } from "@/lib/auth/session"
 import { assertProjectComplianceAccess, canManageCompliance } from "@/lib/compliance/access"
-import type { SiteComplaint, SiteComplaintStatus } from "@/lib/db/models"
+import type { SiteComplaint } from "@/lib/db/models"
 
-const STATUSES: SiteComplaintStatus[] = ["abierta", "en_gestion", "resuelta"]
 
 export async function GET(
   request: NextRequest,

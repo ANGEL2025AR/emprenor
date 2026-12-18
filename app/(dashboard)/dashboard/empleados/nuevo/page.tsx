@@ -53,7 +53,7 @@ export default function NuevoEmpleadoPage() {
       })
 
       router.push("/dashboard/empleados")
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "No se pudo registrar el empleado",

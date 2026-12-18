@@ -139,7 +139,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Error al procesar la solicitud. Por favor, intente nuevamente o contáctenos directamente por teléfono o WhatsApp.",
+          "Error al procesar la solicitud. Por favor, intente nuevamente o contáctenos directamente por teléfono o correo.",
       },
       { status: 500 },
     )

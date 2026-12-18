@@ -121,7 +121,7 @@ export const DEFAULT_BROCHURE_DIRECTORY: Omit<
     bio: "Fundador y titular de la marca comercial EMPRENOR C&S. Conduce la estrategia corporativa y la transición a persona jurídica.",
     photo: "",
     email: EMPRENOR_LEGAL.emailGeneral,
-    phone: companyConstants.telefonoSecundario.telefono,
+    phone: companyConstants.telefonoPrincipal.telefono,
     order: 1,
     published: true,
     featured: true,

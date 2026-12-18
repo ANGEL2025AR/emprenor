@@ -15,7 +15,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import { Menu, X, Home, Wrench, Building2, Images, Phone, Users, HelpCircle, Factory, LogIn, UserPlus, Shield } from "lucide-react"
+import { Menu, X, Home, Wrench, Building2, Images, Phone, Users, HelpCircle, Factory, LogIn, UserPlus, Shield, FileText } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { ServiceNavItem } from "@/lib/site/get-services"
 import { getServiceIcon } from "@/lib/site/service-icons"
@@ -35,21 +35,21 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center" aria-label="EMPRENOR - Ir a página de inicio">
+        <Link href="/" className="mr-6 flex shrink-0 items-center" aria-label="EMPRENOR - Ir a página de inicio">
           <Image
             src={LOGO_LIGHT.src}
             alt="EMPRENOR Logo"
             width={LOGO_LIGHT.width}
             height={LOGO_LIGHT.height}
             unoptimized
-            className="h-8 sm:h-10 md:h-12 w-auto"
+            className="h-8 sm:h-9 xl:h-10 w-auto"
             style={{ width: "auto" }}
             priority
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden xl:flex items-center gap-5">
           <Link
             href="/"
             className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -92,14 +92,6 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
             Proyectos
           </Link>
 
-          <Link
-            href="/nosotros"
-            className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Users className="h-4 w-4" />
-            Nosotros
-          </Link>
-
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
@@ -108,7 +100,10 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
                   Empresa
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-[280px] gap-1 p-3">
+                  <ul className="grid w-[300px] gap-1 p-3">
+                    <ListItem href="/nosotros" title="Nosotros" icon={Users}>
+                      Quiénes somos y cómo trabajamos
+                    </ListItem>
                     <ListItem href="/licitaciones" title="Licitaciones" icon={Building2}>
                       Sector público y documentación
                     </ListItem>
@@ -121,19 +116,17 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
                     <ListItem href="/linea-etica" title="Línea de ética" icon={HelpCircle}>
                       Reporte confidencial
                     </ListItem>
+                    <ListItem href="/politica-calidad" title="Calidad y documentación" icon={FileText}>
+                      Política de calidad y gestión documental
+                    </ListItem>
+                    <ListItem href="/preguntas-frecuentes" title="Preguntas frecuentes" icon={HelpCircle}>
+                      Respuestas sobre obra y contratación
+                    </ListItem>
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
-
-          <Link
-            href="/preguntas-frecuentes"
-            className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <HelpCircle className="h-4 w-4" />
-            FAQ
-          </Link>
 
           <Link
             href="/contacto"
@@ -144,7 +137,7 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
           </Link>
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
           <Button asChild variant="ghost" size="sm">
             <Link href="/login" className="flex items-center gap-2">
               <LogIn className="h-4 w-4" />
@@ -160,7 +153,7 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="xl:hidden"
           aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
@@ -170,7 +163,7 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background">
+        <div className="xl:hidden border-t border-border bg-background">
           <nav className="container px-4 py-4 flex flex-col gap-4">
             <Link
               href="/"
@@ -214,20 +207,14 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
               Proyectos
             </Link>
 
-            <Link
-              href="/nosotros"
-              className="flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Users className="h-4 w-4" />
-              Nosotros
-            </Link>
-
             <div className="flex flex-col gap-2 pl-6">
               <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <Shield className="h-4 w-4" />
                 Empresa
               </p>
+              <Link href="/nosotros" className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1" onClick={() => setMobileMenuOpen(false)}>
+                Nosotros
+              </Link>
               <Link href="/licitaciones" className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1" onClick={() => setMobileMenuOpen(false)}>
                 Licitaciones
               </Link>
@@ -240,16 +227,13 @@ export function SiteHeader({ services = FALLBACK_SERVICES }: { services?: Servic
               <Link href="/linea-etica" className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1" onClick={() => setMobileMenuOpen(false)}>
                 Línea de ética
               </Link>
+              <Link href="/politica-calidad" className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1" onClick={() => setMobileMenuOpen(false)}>
+                Calidad y documentación
+              </Link>
+              <Link href="/preguntas-frecuentes" className="text-sm text-muted-foreground hover:text-foreground transition-colors py-1" onClick={() => setMobileMenuOpen(false)}>
+                Preguntas frecuentes
+              </Link>
             </div>
-
-            <Link
-              href="/preguntas-frecuentes"
-              className="flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <HelpCircle className="h-4 w-4" />
-              Preguntas Frecuentes
-            </Link>
 
             <Link
               href="/contacto"

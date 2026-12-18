@@ -84,8 +84,7 @@ export const BROCHURE_SERVICES = servicesCatalog.services.map((entry, index) => 
 
 export const BROCHURE_CONTACT = {
   phones: [
-    { label: "Línea principal", value: EMPRENOR_LEGAL.telefonoPrincipal },
-    { label: "Salta / NOA", value: EMPRENOR_LEGAL.telefonoSecundario },
+    { label: "Atención comercial", value: EMPRENOR_LEGAL.telefonoPrincipal },
   ],
   email: EMPRENOR_LEGAL.emailGeneral,
   emailNote: "Horario comercial de lunes a sábado",

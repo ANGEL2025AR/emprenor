@@ -181,7 +181,7 @@ export default function ContactoClient({ initialService = "" }: { initialService
                   <p className="text-sm text-red-800 font-medium mb-1">Error al enviar mensaje</p>
                   <p className="text-sm text-red-700">{errorMessage}</p>
                   <p className="text-xs text-red-600 mt-2">
-                    Si el problema persiste, contactanos directamente por WhatsApp o teléfono.
+                    Si el problema persiste, contactanos directamente por teléfono o correo.
                   </p>
                 </div>
               </div>
@@ -386,15 +386,13 @@ export default function ContactoClient({ initialService = "" }: { initialService
                       <Phone className="h-6 w-6 text-accent" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="font-semibold text-foreground">Teléfonos</h3>
+                      <h3 className="font-semibold text-foreground">Teléfono</h3>
                       {EMPRENOR_CONTACTOS.map((contacto) => (
                         <p key={contacto.telHref} className="text-sm text-muted-foreground">
                           <a href={`tel:${contacto.telHref}`} className="hover:text-foreground transition-colors">
                             {contacto.telefono}
                           </a>
-                          <span className="block text-xs">
-                            {contacto.nombre} - {contacto.rol}
-                          </span>
+                          <span className="block text-xs">{contacto.rol}</span>
                         </p>
                       ))}
                     </div>

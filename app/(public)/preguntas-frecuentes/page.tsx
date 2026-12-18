@@ -179,15 +179,6 @@ export default function PreguntasFrecuentesPage() {
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <a
-                      href="https://wa.me/5491127586521?text=Hola%2C%20tengo%20una%20consulta"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WhatsApp Directo
-                    </a>
-                  </Button>
                 </div>
               </div>
             </CardContent>

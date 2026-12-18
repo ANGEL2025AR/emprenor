@@ -64,7 +64,7 @@ export default async function ServicioDetallePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <SolutionsServicePage config={config} />
+      <SolutionsServicePage config={config} slug={resolved} />
     </>
   )
 }

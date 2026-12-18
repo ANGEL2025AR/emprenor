@@ -28,15 +28,19 @@ const SERVICE_HERO_IMAGES: Record<string, string> = {
   "instalaciones-electricas": "/servicios/electricidad.jpg",
   "instalaciones-sanitarias": "/servicios/sanitaria.jpg",
   gas: "/servicios/gas.jpg",
-  "obras-industriales": "/industrial-warehouse-construction.png",
+  "obras-industriales": "/servicios/industrial.jpg",
   agropecuario: "/servicios/agro.jpg",
   climatizacion: "/servicios/clima.jpg",
   "infraestructura-vial": "/servicios/vial.jpg",
   "obras-institucionales": "/servicios/institucional.jpg",
   mantenimiento: "/servicios/mantenimiento.jpg",
-  "viviendas-prefabricadas": "/modern-residential-house-construction.jpg",
+  "viviendas-prefabricadas": "/servicios/viviendas.jpg",
   ingenieria: "/servicios/ingenieria.jpg",
   "gestion-de-proyectos": "/professional-construction-team-working.jpg",
+}
+
+export function getServiceHeroImage(slug: string): string | undefined {
+  return SERVICE_HERO_IMAGES[slug]
 }
 
 export function catalogEntryToSiteService(entry: ServiceCatalogEntry): Omit<

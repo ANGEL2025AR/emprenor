@@ -30,7 +30,8 @@ import { EMPRENOR_LEGAL } from "@/lib/company/constants"
 import { contactFormUrl } from "@/lib/site/urls"
 import type { ServicePageConfig, ServiceSectionConfig } from "@/lib/site/service-page-types"
 import { shouldUnoptimizeImage } from "@/lib/site/image-utils"
-import { ServiceHeroSlider } from "./service-hero-slider"
+import { getCatalogBySlug, getServiceHeroImage } from "@/lib/site/services-catalog"
+import { RelatedServices, ServicePhotoHero } from "./service-chrome"
 import {
   PrefabAuthoritySection,
   PrefabCatalogSection,
@@ -89,21 +90,6 @@ function ServiceCTA({ title, subtitle, buttonText, showPhone }: { title?: string
   )
 }
 
-function PageHeader({ title, highlight, subtitle }: { title?: string; highlight?: string; subtitle?: string }) {
-  return (
-    <section className="relative bg-primary text-primary-foreground py-16 md:py-24">
-      <div className="container px-4 md:px-6">
-        <div className="mx-auto max-w-3xl space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            {title} {highlight && <span className="text-green-400">{highlight}</span>}
-          </h1>
-          {subtitle && <p className="text-lg text-primary-foreground/90 leading-relaxed">{subtitle}</p>}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function IntroSplit(props: Record<string, unknown>) {
   const paragraphs = (props.paragraphs as string[]) || []
   const stats = (props.stats as { v: string; l: string }[]) || []
@@ -112,13 +98,13 @@ function IntroSplit(props: Record<string, unknown>) {
   const tagBox = props.tagBox as { title: string; tags: string[] } | undefined
   const image = props.image as string | undefined
   return (
-    <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+    <div className={image ? "grid lg:grid-cols-2 gap-12 items-center mb-16" : "mb-16 max-w-4xl"}>
       <div>
         {props.eyebrow ? <span className="text-green-600 font-semibold text-sm tracking-wider uppercase">{String(props.eyebrow)}</span> : null}
         {props.title ? <h2 className="text-3xl font-bold text-foreground mt-3 mb-5">{String(props.title)}</h2> : null}
         {paragraphs.map((p, i) => <p key={i} className="text-muted-foreground text-lg leading-relaxed mb-4 last:mb-0">{p}</p>)}
         {stats.length > 0 && (
-          <div className="mt-8 grid grid-cols-3 gap-4">
+          <div className={image ? "mt-8 grid grid-cols-3 gap-4" : stats.length === 3 ? "mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3" : "mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4"}>
             {stats.map((s, i) => (
               <div key={i} className="text-center p-4 rounded-2xl bg-muted border border-border">
                 <p className="text-2xl font-bold text-green-600">{s.v}</p>
@@ -171,7 +157,6 @@ function IntroSplit(props: Record<string, unknown>) {
 function CardsGrid(props: Record<string, unknown>) {
   const items = (props.items as Array<{ title: string; desc?: string; color?: string; items: string[] }>) || []
   const icon = (props.icon as string) || "CheckCircle"
-  const iconColor = (props.iconColor as string) || "from-green-500 to-green-600"
   const columns = (props.columns as number) || 2
   const showDesc = Boolean(props.showDesc)
   const Icon = SERVICE_ICONS[icon] || CheckCircle
@@ -179,8 +164,8 @@ function CardsGrid(props: Record<string, unknown>) {
     <div className={`${GRID_COLS[columns] || GRID_COLS[2]} ${props.className ? String(props.className) : "mb-16"}`}>
       {items.map((card, i) => (
         <div key={i} className="bg-background rounded-2xl p-7 border border-border hover:shadow-lg transition-shadow">
-          <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color || iconColor} flex items-center justify-center mb-4`}>
-            <Icon className="w-6 h-6 text-white" />
+          <div className={`w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center mb-4`}>
+            <Icon className="w-6 h-6 text-green-400" />
           </div>
           <h3 className="text-xl font-bold mb-2">{card.title}</h3>
           {showDesc && card.desc && <p className="text-muted-foreground text-sm mb-4">{card.desc}</p>}
@@ -206,8 +191,8 @@ function TwoColsLists({ columns }: { columns: Array<Record<string, unknown>> }) 
             return (
               <div key={i}>
                 <div className="flex items-center gap-3 mb-5">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${col.iconColor || "from-green-500 to-green-600"} flex items-center justify-center`}>
-                    <Icon className="w-6 h-6 text-white" />
+                  <div className={`w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center`}>
+                    <Icon className="w-6 h-6 text-green-400" />
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold">{String(col.title)}</h2>
@@ -376,8 +361,8 @@ function SubtypeGrid({ title, eyebrow, subtypes }: { title?: string; eyebrow?: s
             const Icon = SERVICE_ICONS[s.icon || "Building2"] || Building2
             return (
               <div key={i} className="bg-background rounded-2xl p-7 border border-border hover:shadow-lg transition-shadow">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color || "from-green-500 to-green-600"} flex items-center justify-center mb-5`}>
-                  <Icon className="w-6 h-6 text-white" />
+                <div className={`w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center mb-5`}>
+                  <Icon className="w-6 h-6 text-green-400" />
                 </div>
                 <h3 className="text-xl font-bold mb-4">{s.title}</h3>
                 <ul className="space-y-2">
@@ -404,7 +389,7 @@ function ProcessGrid({ title, eyebrow, steps, inline }: { title?: string; eyebro
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {(steps || []).map((p, i) => (
           <div key={i} className="p-6 rounded-2xl border border-border bg-background hover:border-green-200 transition-colors">
-            <span className="text-4xl font-black text-green-100">{p.step}</span>
+            <span className="text-4xl font-black text-green-600/25">{p.step}</span>
             <h3 className="font-bold mt-2 mb-2">{p.title}</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">{p.desc}</p>
           </div>
@@ -526,13 +511,50 @@ export function renderServiceSection(section: ServiceSectionConfig, index: numbe
   }
 }
 
-export function SolutionsServicePage({ config }: { config: ServicePageConfig }) {
+function withoutImage(section: ServiceSectionConfig, image: string | undefined): ServiceSectionConfig {
+  if (!image) return section
+  const next: ServiceSectionConfig = { ...section }
+  if (next.type === "intro" && next.image === image) delete next.image
+  if (Array.isArray(next.children)) {
+    next.children = (next.children as ServiceSectionConfig[]).map((child) => withoutImage(child, image))
+  }
+  return next
+}
+
+function resolveHero(config: ServicePageConfig, fallbackTitle: string, fallbackSubtitle: string) {
   const hero = config.hero
+  if (hero?.type === "page-header") {
+    return { title: hero.title, highlight: hero.highlight, subtitle: hero.subtitle }
+  }
+  if (hero?.type === "hero-slider") {
+    const slide = (hero.slides?.[0] ?? {}) as { title?: string; title_highlight?: string; subtitle?: string }
+    return {
+      title: slide.title || fallbackTitle,
+      highlight: slide.title_highlight,
+      subtitle: slide.subtitle || fallbackSubtitle,
+    }
+  }
+  return { title: fallbackTitle, highlight: undefined, subtitle: fallbackSubtitle }
+}
+
+export function SolutionsServicePage({ config, slug }: { config: ServicePageConfig; slug: string }) {
+  const entry = getCatalogBySlug(slug)
+  const heroImage = getServiceHeroImage(slug)
+  const heroCopy = resolveHero(config, entry?.title ?? "Servicio", entry?.shortDescription ?? "")
+  const sections = (config.sections || []).map((section) => withoutImage(section, heroImage))
+  const lastIsCta = sections.at(-1)?.type === "cta"
+  const body = lastIsCta ? sections.slice(0, -1) : sections
+
   return (
     <main className="flex flex-col">
-      {hero?.type === "page-header" && <PageHeader title={hero.title} highlight={hero.highlight} subtitle={hero.subtitle} />}
-      {hero?.type === "hero-slider" && <ServiceHeroSlider slides={(hero.slides as Parameters<typeof ServiceHeroSlider>[0]["slides"]) || []} minHeight={hero.minHeight} />}
-      {(config.sections || []).map((section, i) => renderServiceSection(section, i))}
+      <ServicePhotoHero
+        {...heroCopy}
+        image={heroImage}
+        breadcrumbLabel={entry?.title ?? heroCopy.title}
+      />
+      {body.map((section, i) => renderServiceSection(section, i))}
+      <RelatedServices currentSlug={slug} />
+      {lastIsCta && renderServiceSection(sections[sections.length - 1], sections.length - 1)}
     </main>
   )
 }

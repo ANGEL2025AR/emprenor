@@ -23,13 +23,6 @@ export const EMPRENOR_TITULAR = {
 /** Teléfono principal de atención comercial (sitio, CTAs, schema.org). */
 export const EMPRENOR_TELEFONO_PRINCIPAL = company.telefonoPrincipal
 
-/** Contacto secundario del titular (NOA). */
-export const EMPRENOR_TELEFONO_SECUNDARIO = {
-  ...company.telefonoSecundario,
-  nombre: EMPRENOR_TITULAR.nombreCompleto,
-  rol: `Titular · ${EMPRENOR_BRAND.siglas}`,
-} as const
-
 export const EMPRENOR_SLOGAN = company.slogan
 
 export const EMPRENOR_PROVINCIAS = company.provincias
@@ -73,35 +66,20 @@ export const EMPRENOR_OFICINAS = [
   },
 ] as const
 
+/** Un único teléfono público de atención comercial. */
 export const EMPRENOR_CONTACTOS = [
   {
-    nombre: EMPRENOR_TELEFONO_PRINCIPAL.nombre,
     rol: EMPRENOR_TELEFONO_PRINCIPAL.rol,
     telefono: EMPRENOR_TELEFONO_PRINCIPAL.telefono,
     telHref: EMPRENOR_TELEFONO_PRINCIPAL.telHref,
   },
-  {
-    nombre: EMPRENOR_TELEFONO_SECUNDARIO.nombre,
-    rol: EMPRENOR_TELEFONO_SECUNDARIO.rol,
-    telefono: EMPRENOR_TELEFONO_SECUNDARIO.telefono,
-    telHref: EMPRENOR_TELEFONO_SECUNDARIO.telHref,
-  },
 ] as const
 
-export const EMPRENOR_WHATSAPP = [
-  {
-    name: EMPRENOR_TELEFONO_PRINCIPAL.nombre,
-    role: EMPRENOR_TELEFONO_PRINCIPAL.rol,
-    number: EMPRENOR_TELEFONO_PRINCIPAL.whatsapp,
-    message: "Hola Sebastian, consulto por servicios de construcción EMPRENOR.",
-  },
-  {
-    name: EMPRENOR_TELEFONO_SECUNDARIO.nombre,
-    role: EMPRENOR_TELEFONO_SECUNDARIO.rol,
-    number: EMPRENOR_TELEFONO_SECUNDARIO.whatsapp,
-    message: "Hola, consulto por servicios de construcción EMPRENOR C&S.",
-  },
-] as const
+/** Chat flotante: un solo acceso, sin listar números en pantalla. */
+export const EMPRENOR_WHATSAPP_CHAT = {
+  number: EMPRENOR_TELEFONO_PRINCIPAL.whatsapp,
+  message: "Hola, quisiera consultar sobre un proyecto con EMPRENOR.",
+} as const
 
 export const EMPRENOR_LEGAL = {
   titular: EMPRENOR_TITULAR.nombreCompleto,
@@ -124,8 +102,6 @@ export const EMPRENOR_LEGAL = {
   horarioSabado: company.legal.hoursSaturday,
   telefonoPrincipal: EMPRENOR_TELEFONO_PRINCIPAL.telefono,
   telefonoPrincipalHref: EMPRENOR_TELEFONO_PRINCIPAL.telHref,
-  telefonoSecundario: EMPRENOR_TELEFONO_SECUNDARIO.telefono,
-  telefonoSecundarioHref: EMPRENOR_TELEFONO_SECUNDARIO.telHref,
   provincias: EMPRENOR_PROVINCIAS,
   tiposObra: EMPRENOR_TIPOS_OBRA,
   operacionDesde: EMPRENOR_TITULAR.operacionDesde,

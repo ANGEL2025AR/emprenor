@@ -1,4 +1,3 @@
-import { getDb } from "@/lib/db/connection"
 import { EMPRENOR_LEGAL } from "@/lib/company/constants"
 import { contactFormUrl } from "@/lib/site/urls"
 
@@ -224,19 +223,5 @@ export function parseInstitutionalPage(slug: InstitutionalSlug, body: unknown): 
     formTitle: cleanText(raw.formTitle, 160),
     formIntro: cleanText(raw.formIntro, 2000),
     heroImage: cleanText(raw.heroImage, 500),
-  }
-}
-
-export async function getInstitutionalPage(slug: InstitutionalSlug): Promise<InstitutionalPageContent> {
-  const defaults = getInstitutionalDefaults(slug)
-  if (!process.env.MONGODB_URI?.trim()) return defaults
-  try {
-    const db = await getDb()
-    const doc = await db.collection("site_institutional_pages").findOne({ slug })
-    if (!doc) return defaults
-    return parseInstitutionalPage(slug, doc) ?? defaults
-  } catch (error) {
-    console.error("[institutional page]", error)
-    return defaults
   }
 }

@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { InstitutionalPage } from "@/components/public/institutional-page"
 import { InstitutionalRichText } from "@/components/public/institutional-rich-text"
-import { getInstitutionalPage, type InstitutionalSlug } from "@/lib/site/institutional-pages"
+import { getInstitutionalPage } from "@/lib/site/get-institutional-page"
+import type { InstitutionalSlug } from "@/lib/site/institutional-pages"
 
 export async function PublishedInstitutionalPage({ slug }: { slug: InstitutionalSlug }) {
   const page = await getInstitutionalPage(slug)

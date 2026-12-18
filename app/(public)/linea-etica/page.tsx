@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { EthicsReportForm } from "@/components/public/ethics-report-form"
 import { InstitutionalRichText } from "@/components/public/institutional-rich-text"
 import { buildPageMetadata } from "@/lib/site/page-metadata"
-import { getInstitutionalPage } from "@/lib/site/institutional-pages"
+import { getInstitutionalPage } from "@/lib/site/get-institutional-page"
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getInstitutionalPage("linea-etica")
